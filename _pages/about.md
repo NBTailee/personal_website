@@ -52,6 +52,7 @@ toolkit:
 
 projects:
   - name: "Evo-AutoModeling Harness"
+    url: "https://gitfront.io/r/nbtailee/4tY8e48K1tXv/agent-harness/"
     tag: "Self-evolving auto-research"
     text: "A multi-agent LLM harness that researches, trains and tunes models for Kaggle and Codabench on its own. Four agents (main, researcher, solution scout, experiment scientist) run a loop that ranks hypotheses, tests them on CPU, proxy and GPU tiers, and learns from failed tool calls. Code runs in locked-down Docker sandboxes; runs are tracked in W&B."
     stack: ["OpenAI SDK", "Kaggle API", "W&B", "Docker", "Tavily · Exa · Serper"]

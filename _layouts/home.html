@@ -48,10 +48,10 @@ layout: default
     {% for p in page.projects %}
     <li class="card">
       <div>
-        <h3 class="card__title">{{ p.name }}</h3>
+        <h3 class="card__title">{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
         <p class="card__meta">{{ p.tag }}</p>
         <p class="card__text">{{ p.text }}</p>
-        <p class="pills">{% for s in p.stack %}<span class="pill">{{ s }}</span>{% endfor %}</p>
+        <p class="pills">{% if p.url %}<a class="pill pill--venue" href="{{ p.url }}">Code<span class="visually-hidden">: {{ p.name }}</span></a>{% endif %}{% for s in p.stack %}<span class="pill">{{ s }}</span>{% endfor %}</p>
       </div>
     </li>
     {% endfor %}
