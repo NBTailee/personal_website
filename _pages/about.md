@@ -7,71 +7,34 @@ redirect_from:
   - /about/
   - /about.html
 
-# ---- Everything below is the copy for the home page (rendered by _layouts/home.html) ----
+# ---- Copy for the home page (rendered by _layouts/home.html) ----
 
-kicker: "It's me — NBTailee, the hardworking kid"
+handle: "NBTailee"
+subtitle: "AI Research Engineer · Research Intern at NUS"
 
-# The hero name, split exactly as OpenAI's o200k_base tokenizer splits "Le Duc Tai".
-tokens:
-  - { text: "Le",   id: "2486" }
-  - { text: " Duc", id: "99043" }
-  - { text: " Tai", id: "28324" }
-token_note: "My name, as o200k_base tokenizes it. My handle, NBTailee, splits into NBT&nbsp;·&nbsp;a&nbsp;·&nbsp;ilee — not how I'd cut it either."
+bio: |
+  Hi, I'm **Le Duc Tai**. I'm an AI Research Engineer at a private research company in Germany, building reasoning-focused foundation models, and a Research Intern at the [National University of Singapore](https://nus.edu.sg), where I work on skill attribution for LLM agents. Before that I was a Machine Learning Engineer at **Grab**, shipping vision-language OCR and multi-agent workflow systems.
 
-lede: "AI research engineer building foundation models that *reason* in steps. Previously machine learning engineer at **Grab**; Computer Science valedictorian at **UIT**, Ho Chi Minh City."
+  I graduated in Computer Science from the [University of Information Technology](https://www.uit.edu.vn) (VNU-HCM) in 2.5 years, as valedictorian. My research is on NLP and LLMs: self-evolving and web agents, structural reasoning, and retrieval-augmented generation.
 
-portrait_note: "Fig. 1 — The lanyard says Grab. In 2020, so did the delivery bag."
+  Fun fact: in 2020 I delivered food for Grab. In 2025 I built its ML systems.
 
-now:
-  - when: "Now · 6 months"
-    role: "AI Research Engineer"
-    org: "a private research company in Germany"
-    text: "Reasoning-focused foundation models for multi-step problem solving: training workflows in PyTorch with high-performance **Triton kernels**, data pipelines for large-scale training, and benchmarking to make training faster."
-  - when: "6 months"
-    role: "Research Intern"
-    org: "National University of Singapore (NUS)"
-    text: "A skill attribution framework for agent workflows. It measures whether an LLM actually follows each skill's instructions and how much each skill contributes in real time, rather than crediting skills for the final task result. This removes misleading credit assignment in multi-skill and multi-agent systems and lets an evolving agent drop skills that don't help."
-  - when: "Jul 2025 — 2026"
-    role: "Machine Learning Engineer"
-    org: "Grab"
-    text: "Vision-language OCR for merchant onboarding across Malaysia, the Philippines, Indonesia and Vietnam, at **97%+ accuracy**, served with quantization, QLoRA and vLLM. A face-matching model (ArcFace) behind a gRPC orchestrator. A multi-agent system that turns free-form requests into automation workflows, with a ReAct node selector, RAG-generated schemas, LLM-as-a-judge and a human in the loop."
-  - when: "Member"
-    role: "Machine Learning team"
-    org: "UIT AI Club"
-  - when: "2023 — 2026"
-    role: "B.S. Computer Science"
-    org: "UIT, Vietnam National University HCMC"
-    text: "Graduated in **2.5 years** with the **Computer Science Valedictorian Award**. Four workshop papers in NLP and LLMs as a research assistant with Dr. Dang Van Thin, and a University Research Award."
-
-interests:
-  - "Self-evolving agents & web agents"
-  - "Reinforcement learning for LLMs"
-  - "Structural reasoning with LLMs"
-  - "Prompt engineering techniques"
-  - "Text classification & embedding models"
-  - "Generation-based natural language inference"
-  - "Retrieval-augmented generation"
-research_note: "Four shared-task papers at workshops of ACL, COLING, SemEval and IberLEF — every system placed in the top ten."
-
-diff_note: "Same company. Other side of the app."
-journey:
-  - { when: "2020",      what: "Food delivery rider, Grab", aside: "a part-time job in grade 10" }
-  - { when: "2021 — 24", what: "Catering crew", aside: "tables, napkin folding, pouring the beer" }
-  - { when: "2023",      what: "Wedding banner decorator", aside: "for the neighbours" }
-  - { when: "2023",      what: "Loader, for my dad", aside: "lasted two weeks; the 50–70 kg bags of beans won" }
-  - { when: "2023",      what: "Research Assistant, UIT", aside: "four papers", pivot: true }
-  - { when: "2025",      what: "Machine Learning Engineer, Grab", pivot: true }
-  - { when: "2026",      what: "Graduated, Computer Science valedictorian", aside: "in two and a half years", pivot: true }
-  - { when: "2026",      what: "AI Research Engineer, Germany", pivot: true }
-  - { when: "2026",      what: "Research Intern, NUS", pivot: true }
-
-# Photo strip under the Path timeline (same files as the CV page)
-photos:
-  - { src: "shipper.jpg",  caption: "I was a <b>Shipper</b>", alt: "Tai in a delivery helmet and face mask, giving a thumbs-up" }
-  - { src: "chef.jpg",     caption: "I can be a <b>Chef</b>", alt: "Tai in a grey apron holding a wooden cutting board in a supermarket aisle" }
-  - { src: "mechanic.jpg", caption: "I can be a <b>Mechanic</b>", alt: "Tai in a hardware store aisle wearing ear defenders, holding a power drill and a toolbox" }
-  - { src: "survivor.jpg", caption: "I can be an <b>Apocalypse Survivor</b>", alt: "Tai and a friend in a hardware store aisle, armed with a sledgehammer and a crowbar" }
-  - { src: "nerd.jpg",     caption: "I was a <b>NERD</b>", alt: "Tai in a propeller cap, pointing up, beside a laptop showing a stock photo of a nerd in the same pose" }
+# Newest first. Use the month when you know it.
+news:
+  - date: "2026"
+    text: "Started as a **Research Intern at NUS**, building a framework that measures how much each skill actually contributes in multi-skill agent workflows."
+  - date: "2026"
+    text: "Joined a private research company in Germany as an **AI Research Engineer**, working on reasoning-focused foundation models with PyTorch and Triton kernels."
+  - date: "Jun 2026"
+    text: "Graduated from UIT in 2.5 years with the **Computer Science Valedictorian Award**."
+  - date: "Jul 2025"
+    text: "Joined **Grab** as a Machine Learning Engineer: vision-language OCR for merchant onboarding in four countries at 97%+ accuracy."
+  - date: "2025"
+    text: "Two papers at ACL 2025 workshops: XLLM (**7th place**, structural reasoning) and SemEval-2025 Task 9 (**8th place**, food hazard detection)."
+  - date: "Jan 2025"
+    text: "Our CoMeDi shared-task system took **3rd place** in Track 1 at COLING 2025."
+  - date: "Sep 2024"
+    text: "First paper, on classifying racial stereotypes in Spanish, at IberLEF 2024 (**9th place**, DETESTS-Dis)."
 
 toolkit:
   - group: "Machine learning"
@@ -100,4 +63,12 @@ projects:
     tag: "Multi-flow university Q&A"
     text: "A question-answering agent for UIT. It detects small talk, rewrites hard questions with HyDE, combines BM25 with semantic search, filters by metadata for historical questions, and reranks the results."
     stack: ["Pinecone", "LlamaIndex", "Gemini", "Cohere", "Flask", "React"]
+
+photos_title: "Before the research"
+photos:
+  - { src: "shipper.jpg",  caption: "I was a Shipper", alt: "Tai in a delivery helmet and face mask, giving a thumbs-up" }
+  - { src: "chef.jpg",     caption: "I can be a Chef", alt: "Tai in a grey apron holding a wooden cutting board in a supermarket aisle" }
+  - { src: "mechanic.jpg", caption: "I can be a Mechanic", alt: "Tai in a hardware store aisle wearing ear defenders, holding a power drill and a toolbox" }
+  - { src: "survivor.jpg", caption: "I can be an Apocalypse Survivor", alt: "Tai and a friend in a hardware store aisle, armed with a sledgehammer and a crowbar" }
+  - { src: "nerd.jpg",     caption: "I was a NERD", alt: "Tai in a propeller cap, pointing up, beside a laptop showing a stock photo of a nerd in the same pose" }
 ---

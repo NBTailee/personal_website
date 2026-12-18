@@ -1,8 +1,7 @@
 ---
 layout: archive
 title: "CV"
-kicker: "§ Curriculum vitae"
-display_title: "Curriculum <em>vitae</em>"
+display_title: "Curriculum Vitae"
 lede: "AI research engineer, formerly at Grab, and Computer Science valedictorian at UIT — and, before all that, a lot of other jobs."
 body_class: "prose prose--cv"
 permalink: /cv/
@@ -68,7 +67,7 @@ Work experience
 Publications
 ======
 {% assign pubs = site.publications | sort: 'date' | reverse %}
-<ol class="pubs" role="list">{% for post in pubs %}{% include pub-row.html post=post %}{% endfor %}</ol>
+<ol class="cards" role="list">{% for post in pubs %}{% include pub-row.html post=post %}{% endfor %}</ol>
 
 Awards
 ======

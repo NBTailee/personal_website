@@ -4,43 +4,32 @@ layout: default
 {% include base_path %}
 {% if page.collection == 'publications' %}
 <article>
-  <header class="grid page-head">
-    <p class="page-head__kicker mono caps">Paper &middot; {{ page.date | date: '%Y' }}</p>
-    <h1 class="page-head__title page-head__title--paper">{{ page.title }}</h1>
+  <header class="page-head">
+    <h1 class="page-head__title">{{ page.title }}</h1>
+    <p class="page-head__lede">{{ page.venue }} &middot; <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %Y' }}</time></p>
+    <p class="pills">
+      <span class="pill pill--venue">{{ page.venue_short | default: page.venue }}</span>
+      {% if page.award %}<span class="pill pill--award">{{ page.award }}</span>{% endif %}
+      {% if page.paperurl %}<a class="pill" href="{{ page.paperurl }}">Paper</a>{% endif %}
+      {% if page.slidesurl %}<a class="pill" href="{{ page.slidesurl }}">Slides</a>{% endif %}
+      {% if page.bibtexurl %}<a class="pill" href="{{ page.bibtexurl }}">BibTeX</a>{% endif %}
+    </p>
   </header>
-  <div class="grid paper">
-    <aside class="paper__side">
-      <dl class="mono">
-        <div><dt>Venue</dt><dd>{{ page.venue }}</dd></div>
-        {% if page.award %}<div><dt>Result</dt><dd class="accent">{{ page.award }}</dd></div>{% endif %}
-        <div><dt>Published</dt><dd><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %Y' }}</time></dd></div>
-      </dl>
-      <p class="paper__links">
-        {% if page.paperurl %}<a class="arrow" href="{{ page.paperurl }}">Read the paper</a>{% endif %}
-        {% if page.slidesurl %}<a class="arrow" href="{{ page.slidesurl }}">Slides</a>{% endif %}
-        {% if page.bibtexurl %}<a class="arrow" href="{{ page.bibtexurl }}">BibTeX</a>{% endif %}
-      </p>
-    </aside>
-    <div class="paper__main">
-      <div class="paper__abstract">{{ content }}</div>
-      {% if page.citation %}
-      <section class="cite" aria-labelledby="cite-h">
-        <div class="cite__head mono"><h2 id="cite-h" class="caps">Cite</h2><button class="copy-btn no-print" type="button" data-copy="#cite-text" hidden>Copy</button></div>
-        <p class="cite__text" id="cite-text">{{ page.citation }}</p>
-      </section>
-      {% endif %}
-      <p class="paper__back"><a class="arrow arrow--back" href="{{ base_path }}/publications/">All publications</a></p>
-    </div>
-  </div>
+  <div class="paper__abstract">{{ content }}</div>
+  {% if page.citation %}
+  <section class="cite" aria-labelledby="cite-h">
+    <div class="cite__head"><h2 id="cite-h">Citation</h2><button class="copy-btn no-print" type="button" data-copy="#cite-text" hidden>Copy</button></div>
+    <p class="cite__text" id="cite-text">{{ page.citation }}</p>
+  </section>
+  {% endif %}
+  <p class="paper__back"><a href="{{ base_path }}/publications/">&larr; All publications</a></p>
 </article>
 {% else %}
-<header class="grid page-head">
-  <p class="page-head__kicker mono caps">{{ page.kicker | default: site.title }}</p>
+<header class="page-head">
   <h1 class="page-head__title">{{ page.title }}</h1>
+  {% if page.kicker %}<p class="page-head__lede">{{ page.kicker }}</p>{% endif %}
 </header>
-<div class="grid">
-  <div class="sec__body prose">
-    {{ content }}
-  </div>
+<div class="prose">
+  {{ content }}
 </div>
 {% endif %}

@@ -1,15 +1,7 @@
 {% include base_path %}
-<footer class="wrap grid site-foot" id="contact">
-  <p class="site-foot__ask mono caps">Write to me</p>
-  <a class="site-foot__mail" href="mailto:{{ site.author.email }}">{{ site.author.email | split: '@' | first }}<span>@{{ site.author.email | split: '@' | last }}</span></a>
-  <ul class="site-foot__links" role="list">
-    {% if site.author.github %}<li><a class="arrow" href="https://github.com/{{ site.author.github }}">GitHub</a></li>{% endif %}
-    {% if site.author.googlescholar %}<li><a class="arrow" href="{{ site.author.googlescholar }}">Google Scholar</a></li>{% endif %}
-    {% if site.author.linkedin %}<li><a class="arrow" href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a></li>{% endif %}
-    <li><a class="arrow" href="{{ base_path }}/cv/">Curriculum vitae</a></li>
-  </ul>
-  <div class="site-foot__colophon mono">
-    <span>&copy; {{ site.time | date: '%Y' }} {{ site.name }} &middot; {{ site.author.location }}</span>
-    <span>Set in Newsreader &amp; IBM Plex Mono. Built with <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a>.</span>
+<footer class="site-foot">
+  <div class="wrap site-foot__inner">
+    <span>&copy; {{ site.time | date: '%Y' }} {{ site.name }} &middot; Last updated {{ site.time | date: '%b %-d, %Y' }}</span>
+    <span>Built with <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &middot; Hosted on <a href="https://pages.github.com" rel="nofollow">GitHub Pages</a></span>
   </div>
 </footer>

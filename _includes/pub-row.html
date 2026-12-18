@@ -1,14 +1,18 @@
-{% comment %} One publication row. Params: include.post, include.abstract (bool) {% endcomment %}
+{% comment %} One publication card. Params: include.post, include.abstract (bool). Optional front matter: thumb (file in /images/). {% endcomment %}
 {% assign post = include.post %}
-<li class="pub">
-  <time class="pub__year mono" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y' }}</time>
-  <h3 class="pub__title"><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h3>
-  <p class="pub__venue">{{ post.venue }}</p>
-  {% if post.award %}<p class="pub__award mono">{{ post.award }}</p>{% endif %}
-  {% if include.abstract and post.excerpt %}<p class="pub__abstract">{{ post.excerpt | strip_html | strip_newlines }}</p>{% endif %}
-  <p class="pub__links">
-    {% if post.paperurl %}<a class="arrow" href="{{ post.paperurl }}">Paper<span class="visually-hidden">: {{ post.title }}</span></a>{% endif %}
-    {% if post.slidesurl %}<a class="arrow" href="{{ post.slidesurl }}">Slides</a>{% endif %}
-    {% if post.bibtexurl %}<a class="arrow" href="{{ post.bibtexurl }}">BibTeX</a>{% endif %}
-  </p>
+<li class="card{% if post.thumb %} card--thumb{% endif %}">
+  {% if post.thumb %}<a class="card__thumb" href="{{ base_path }}/images/{{ post.thumb }}" title="Enlarge figure"><img src="{{ base_path }}/images/{{ post.thumb }}" alt="" loading="lazy"></a>{% endif %}
+  <div>
+    <h3 class="card__title"><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h3>
+    <p class="card__meta">{{ post.authors | default: post.venue }}</p>
+    {% if include.abstract and post.excerpt %}<p class="card__text">{{ post.excerpt | strip_html | strip_newlines }}</p>{% endif %}
+    <p class="pills">
+      <span class="pill pill--venue">{{ post.venue_short | default: post.venue }}</span>
+      {% if post.award %}<span class="pill pill--award">{{ post.award | split: ' · ' | first }}</span>{% endif %}
+      {% if post.paperurl %}<a class="pill" href="{{ post.paperurl }}">Paper<span class="visually-hidden">: {{ post.title }}</span></a>{% endif %}
+      {% if post.slidesurl %}<a class="pill" href="{{ post.slidesurl }}">Slides</a>{% endif %}
+      {% if post.bibtexurl %}<a class="pill" href="{{ post.bibtexurl }}">BibTeX</a>{% endif %}
+      {% if post.codeurl %}<a class="pill" href="{{ post.codeurl }}">Code</a>{% endif %}
+    </p>
+  </div>
 </li>

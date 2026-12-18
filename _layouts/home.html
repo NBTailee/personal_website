@@ -4,126 +4,77 @@ layout: default
 {% include base_path %}
 {% comment %} Home. All copy lives in the front matter of _pages/about.md. {% endcomment %}
 
-<section class="grid hero" aria-labelledby="hero-name">
-  <p class="hero__meta mono">
-    <span>{{ page.kicker }}</span>
-    <span>{{ site.author.location }} &middot; <time data-clock data-tz="Asia/Ho_Chi_Minh">GMT+7</time></span>
-  </p>
-
-  <h1 class="hero__name" id="hero-name" aria-label="{{ site.author.name }}">
-    {% for t in page.tokens %}<span class="tok" data-id="{{ t.id }}" aria-hidden="true">{{ t.text }}</span>{% endfor %}
-  </h1>
-
-  <div class="grid hero__body">
-    <p class="hero__lede">{{ page.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-    <div class="hero__aside">
-      <p class="note">{{ page.token_note }}</p>
-      <a class="arrow arrow--down" href="#papers">Selected papers</a>
-    </div>
-    <figure class="portrait">
-      <img src="{{ base_path }}/images/web/portrait.jpg" width="900" height="900"
-           alt="{{ site.author.name }} taking a mirror selfie in a grey hoodie, wearing a green Grab staff lanyard and badge."
-           fetchpriority="high">
-      <figcaption class="note">{{ page.portrait_note }}</figcaption>
-    </figure>
+<section class="intro" aria-labelledby="intro-name">
+  <div>
+    <h1 class="intro__name" id="intro-name">{{ site.author.name }}<span class="intro__handle">{{ page.handle }}</span></h1>
+    <p class="intro__sub">{{ page.subtitle }}</p>
+    <p class="socials">
+      <a href="mailto:{{ site.author.email }}" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></a>{% endif %}
+      {% if site.author.github %}<a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>{% endif %}
+      {% if site.author.linkedin %}<a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>{% endif %}
+    </p>
   </div>
+  <img class="intro__photo" src="{{ base_path }}/images/web/portrait.jpg" width="900" height="900"
+       alt="{{ site.author.name }} taking a mirror selfie in a grey hoodie, wearing a green Grab staff lanyard." fetchpriority="high">
 </section>
 
-<section class="grid sec" aria-labelledby="now-h" data-reveal>
-  <p class="sec__label mono caps"><b>&sect;01</b>Now</p>
-  <div class="sec__body">
-    <h2 class="sec__title" id="now-h">What I&rsquo;m <em>working</em> on</h2>
-    <ol class="entries" role="list">
-      {% for e in page.now %}
-      <li class="entry">
-        <span class="entry__when mono">{{ e.when }}</span>
-        <h3 class="entry__role">{{ e.role }} <span>at {{ e.org }}</span></h3>
-        {% if e.text %}<p class="entry__text">{{ e.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
-      </li>
-      {% endfor %}
-    </ol>
-  </div>
+<div class="bio">
+  {{ page.bio | markdownify }}
+</div>
+
+{% if page.callout %}<p class="callout">{{ page.callout | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+
+<section class="section" aria-labelledby="news-h">
+  <div class="section__head"><h2 id="news-h">News</h2></div>
+  <ul class="news" role="list">
+    {% for n in page.news %}
+    <li><time>{{ n.date }}</time><div>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div></li>
+    {% endfor %}
+  </ul>
 </section>
 
-<section class="grid sec" aria-labelledby="research-h" data-reveal>
-  <p class="sec__label mono caps"><b>&sect;02</b>Research</p>
-  <div class="sec__body">
-    <h2 class="sec__title" id="research-h">Language models that <em>reason</em> in structure</h2>
-    <ul class="interests" role="list">
-      {% for i in page.interests %}<li>{{ i }}</li>{% endfor %}
-    </ul>
-    <p class="sec__footnote">{{ page.research_note }}</p>
-  </div>
+<section class="section" id="papers" aria-labelledby="papers-h">
+  <div class="section__head"><h2 id="papers-h">Selected Publications</h2><a href="{{ base_path }}/publications/">All publications &rarr;</a></div>
+  {% assign pubs = site.publications | sort: 'date' | reverse %}
+  <ol class="cards" role="list">
+    {% for post in pubs %}{% include pub-row.html post=post %}{% endfor %}
+  </ol>
 </section>
 
-<section class="grid sec" id="papers" aria-labelledby="papers-h" data-reveal>
-  <p class="sec__label mono caps"><b>&sect;03</b>Papers</p>
-  <div class="sec__body">
-    <h2 class="sec__title" id="papers-h">Selected <em>papers</em></h2>
-    {% assign pubs = site.publications | sort: 'date' | reverse %}
-    <ol class="pubs" role="list">
-      {% for post in pubs %}{% include pub-row.html post=post %}{% endfor %}
-    </ol>
-    <p class="sec__footnote"><a class="arrow" href="{{ base_path }}/publications/">Abstracts &amp; citations</a></p>
-  </div>
+<section class="section" id="projects" aria-labelledby="projects-h">
+  <div class="section__head"><h2 id="projects-h">Projects</h2></div>
+  <ul class="cards" role="list">
+    {% for p in page.projects %}
+    <li class="card">
+      <div>
+        <h3 class="card__title">{{ p.name }}</h3>
+        <p class="card__meta">{{ p.tag }}</p>
+        <p class="card__text">{{ p.text }}</p>
+        <p class="pills">{% for s in p.stack %}<span class="pill">{{ s }}</span>{% endfor %}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
 
-<section class="grid sec" id="projects" aria-labelledby="projects-h" data-reveal>
-  <p class="sec__label mono caps"><b>&sect;04</b>Projects</p>
-  <div class="sec__body">
-    <h2 class="sec__title" id="projects-h">Things I&rsquo;ve <em>built</em></h2>
-    <ol class="projects" role="list">
-      {% for p in page.projects %}
-      <li class="project">
-        <span class="project__num mono">{{ forloop.index | prepend: '0' }}</span>
-        <h3 class="project__name">{{ p.name }}</h3>
-        <p class="project__tag">{{ p.tag }}</p>
-        <p class="project__text">{{ p.text }}</p>
-        <p class="project__stack mono">{{ p.stack | join: ' / ' }}</p>
-      </li>
-      {% endfor %}
-    </ol>
-  </div>
+<section class="section" aria-labelledby="skills-h">
+  <div class="section__head"><h2 id="skills-h">Skills</h2></div>
+  <dl class="skills">
+    {% for g in page.toolkit %}<div><dt>{{ g.group }}</dt><dd>{{ g.items | join: ', ' }}</dd></div>{% endfor %}
+  </dl>
 </section>
 
-<section class="grid sec" aria-labelledby="path-h" data-reveal>
-  <p class="sec__label mono caps"><b>&sect;05</b>Path</p>
-  <div class="sec__body">
-    <h2 class="sec__title" id="path-h">The <em>long</em> way round</h2>
-    <div class="diff" role="img" aria-label="Grab: food delivery in 2020, machine learning engineer in 2025.">
-      <p class="diff__del"><span class="diff__sign">&minus;</span><span class="diff__text">shipper@grab</span><span class="diff__year">2020</span></p>
-      <p class="diff__add"><span class="diff__sign">+</span><span class="diff__text">ml-engineer@grab</span><span class="diff__year">2025</span></p>
-      <p class="diff__caption note">{{ page.diff_note }}</p>
-    </div>
-    <ol class="log" role="list">
-      {% for l in page.journey %}
-      <li{% if l.pivot %} class="is-pivot"{% endif %}>
-        <span class="log__when mono">{{ l.when }}</span>
-        <p class="log__what">{{ l.what }}{% if l.aside %} <span>&mdash; {{ l.aside }}</span>{% endif %}</p>
-      </li>
-      {% endfor %}
-    </ol>
-    {% if page.photos %}
-    <ul class="strip" role="list" aria-label="Before the ML: photos from high school">
-      {% for ph in page.photos %}
-      <li><figure>
-        <img src="{{ base_path }}/images/web/{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" decoding="async">
-        <figcaption class="mono">{{ ph.caption }}</figcaption>
-      </figure></li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-  </div>
+{% if page.photos %}
+<section class="section" aria-labelledby="photos-h">
+  <div class="section__head"><h2 id="photos-h">{{ page.photos_title }}</h2></div>
+  <ul class="photos" role="list">
+    {% for ph in page.photos %}
+    <li><figure>
+      <img src="{{ base_path }}/images/web/{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" decoding="async">
+      <figcaption>{{ ph.caption }}</figcaption>
+    </figure></li>
+    {% endfor %}
+  </ul>
 </section>
-
-<section class="grid sec" aria-labelledby="tools-h" data-reveal>
-  <p class="sec__label mono caps"><b>&sect;06</b>Toolkit</p>
-  <div class="sec__body">
-    <h2 class="sec__title" id="tools-h">What I build <em>with</em></h2>
-    <dl class="toolkit">
-      {% for g in page.toolkit %}
-      <div><dt class="mono caps">{{ g.group }}</dt><dd>{{ g.items | join: ' &middot; ' }}</dd></div>
-      {% endfor %}
-    </dl>
-  </div>
-</section>
+{% endif %}

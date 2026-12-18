@@ -1,14 +1,11 @@
 ---
 layout: default
 ---
-{% comment %} Inner pages (CV, Publications): big editorial header, then markdown body. {% endcomment %}
-<header class="grid page-head">
-  <p class="page-head__kicker mono caps">{{ page.kicker | default: page.title }}</p>
+{% comment %} Inner pages (CV, Publications): page header, then markdown body. {% endcomment %}
+<header class="page-head">
   <h1 class="page-head__title">{{ page.display_title | default: page.title }}</h1>
-  {% if page.lede %}<p class="page-head__lede">{{ page.lede | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
+  {% if page.lede %}<p class="page-head__lede">{{ page.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
 </header>
-<div class="grid">
-  <div class="sec__body {{ page.body_class | default: 'prose' }}">
-    {{ content }}
-  </div>
+<div class="{{ page.body_class | default: 'prose' }}">
+  {{ content }}
 </div>

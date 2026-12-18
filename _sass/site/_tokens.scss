@@ -1,40 +1,34 @@
-/* Design tokens. One accent only: proofreader's vermilion, used for annotation. */
+/* Design tokens: clean academic homepage. Change --accent to retheme the site. */
 
 @mixin dark-palette {
-  --paper:   #13120f;
-  --paper-2: #1b1a16;
-  --ink:     #ece6da;
-  --ink-2:   #a6a093;
-  --rule:    #34312b;
-  --accent:  #ff7048;
-  --select:  rgba(255, 112, 72, .28);
+  --bg:      #16171a;
+  --surface: #1d1f23;
+  --text:    #e7e7ea;
+  --text-2:  #a3a5ad;
+  --border:  #2e3036;
+  --accent:  #9a9cff;
+  --accent-bg: rgba(154, 156, 255, .12);
+  --red:     #ff8a8a;
+  --red-bg:  rgba(255, 120, 120, .12);
   color-scheme: dark;
 }
 
 :root {
-  --paper:   #f2eee6;
-  --paper-2: #e9e4d9;
-  --ink:     #17150f;
-  --ink-2:   #5c574e;
-  --rule:    #cfc7b8;
-  --accent:  #bf3417;
-  --select:  rgba(191, 52, 23, .18);
+  --bg:      #faf9f7;
+  --surface: #ffffff;
+  --text:    #1d1d1f;
+  --text-2:  #6b6b73;
+  --border:  #e6e4e0;
+  --accent:  #4f46e5;
+  --accent-bg: #eeedfb;
+  --red:     #b42318;
+  --red-bg:  #fdecea;
   color-scheme: light;
 
-  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --mono:  "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
-  --step--1: .8125rem;
-  --step-0:  clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
-  --step-1:  clamp(1.25rem, 1.1rem + .6vw, 1.6rem);
-  --step-2:  clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
-  --step-3:  clamp(2.2rem, 1.6rem + 3vw, 4rem);
-  --step-hero: clamp(4rem, 1rem + 15vw, 15.5rem);
-
-  --gutter: clamp(1.25rem, .5rem + 3.4vw, 3.5rem);
-  --gap: clamp(1rem, .6rem + 1.4vw, 2rem);
-  --measure: 38rem;
-  --ease: cubic-bezier(.2, .7, .1, 1);
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --sans:  "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --col: 45rem;
+  --radius: 10px;
 }
 
 @media (prefers-color-scheme: dark) {
