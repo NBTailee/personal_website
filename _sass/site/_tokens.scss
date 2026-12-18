@@ -1,0 +1,43 @@
+/* Design tokens. One accent only: proofreader's vermilion, used for annotation. */
+
+@mixin dark-palette {
+  --paper:   #13120f;
+  --paper-2: #1b1a16;
+  --ink:     #ece6da;
+  --ink-2:   #a6a093;
+  --rule:    #34312b;
+  --accent:  #ff7048;
+  --select:  rgba(255, 112, 72, .28);
+  color-scheme: dark;
+}
+
+:root {
+  --paper:   #f2eee6;
+  --paper-2: #e9e4d9;
+  --ink:     #17150f;
+  --ink-2:   #5c574e;
+  --rule:    #cfc7b8;
+  --accent:  #bf3417;
+  --select:  rgba(191, 52, 23, .18);
+  color-scheme: light;
+
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --mono:  "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --step--1: .8125rem;
+  --step-0:  clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
+  --step-1:  clamp(1.25rem, 1.1rem + .6vw, 1.6rem);
+  --step-2:  clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+  --step-3:  clamp(2.2rem, 1.6rem + 3vw, 4rem);
+  --step-hero: clamp(4rem, 1rem + 15vw, 15.5rem);
+
+  --gutter: clamp(1.25rem, .5rem + 3.4vw, 3.5rem);
+  --gap: clamp(1rem, .6rem + 1.4vw, 2rem);
+  --measure: 38rem;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include dark-palette; }
+}
+:root[data-theme="dark"] { @include dark-palette; }

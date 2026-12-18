@@ -1,36 +1,32 @@
 ---
 layout: archive
 title: "Publications"
+kicker: "§ Publications"
+display_title: "Papers, <em>in print</em>"
+lede: "Workshop papers on prompting, ensembles and structured reasoning for language models."
+body_class: "pubs-page"
 permalink: /publications/
-author_profile: true
+author_profile: false
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
 {% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
+{% assign pubs = site.publications | sort: 'date' | reverse %}
 {% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
+  {% for category in site.publication_category %}
+    {% assign in_cat = pubs | where: 'category', category[0] %}
+    {% if in_cat.size > 0 %}
+    <section class="pubs-group" aria-label="{{ category[1].title }}">
+      <h2 class="pubs-group__title mono caps">{{ category[1].title }} <span class="accent">({{ in_cat.size }})</span></h2>
+      <ol class="pubs" role="list">
+        {% for post in in_cat %}{% include pub-row.html post=post abstract=true %}{% endfor %}
+      </ol>
+    </section>
+    {% endif %}
   {% endfor %}
 {% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
+  <ol class="pubs" role="list">
+    {% for post in pubs %}{% include pub-row.html post=post abstract=true %}{% endfor %}
+  </ol>
 {% endif %}
-
-
-
+{% if site.author.googlescholar %}
+<p class="sec__footnote"><a class="arrow" href="{{ site.author.googlescholar }}">Full list on Google Scholar</a></p>
+{% endif %}

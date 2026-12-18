@@ -6,6 +6,7 @@ permalink: /publication/2024-iberlef-stereotype-classification
 excerpt: "Detecting racial stereotypes in Spanish text using ensemble learning methods and BERT-based adapter heads."
 date: 2024-09-01
 venue: "IberLEF-SEPLN Workshop"
+award: "9th place · DETESTS-Dis 2024, Track 1"
 paperurl: "https://ceur-ws.org/Vol-3756/DETESTS-Dis2024_paper3.pdf"
 citation: "Le Duc Tai et al. (2024). &quot;Classification of Racial Stereotypes in Spanish With Ensemble Learning Methods and BERT-based Adapter Head.&quot; <i>IberLEF-SEPLN Workshop</i>."
 ---

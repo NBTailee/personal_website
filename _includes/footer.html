@@ -1,25 +1,15 @@
 {% include base_path %}
-
-{% if site.author.github or site.author.bitbucket or site.atom_feed.hide != true %}
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
-    {% if site.author.github %}
-      <li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
-    {% endif %}
-    {% if site.author.bitbucket %}
-      <li><a href="https://bitbucket.org/{{ site.author.bitbucket }}"><i class="fab fa-bitbucket" aria-hidden="true"></i> Bitbucket</a></li>
-    {% endif %}
-    {% if site.atom_feed.hide != true %}
-    <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
-    {% endif %}
+<footer class="wrap grid site-foot" id="contact">
+  <p class="site-foot__ask mono caps">Write to me</p>
+  <a class="site-foot__mail" href="mailto:{{ site.author.email }}">{{ site.author.email | split: '@' | first }}<span>@{{ site.author.email | split: '@' | last }}</span></a>
+  <ul class="site-foot__links" role="list">
+    {% if site.author.github %}<li><a class="arrow" href="https://github.com/{{ site.author.github }}">GitHub</a></li>{% endif %}
+    {% if site.author.googlescholar %}<li><a class="arrow" href="{{ site.author.googlescholar }}">Google Scholar</a></li>{% endif %}
+    {% if site.author.linkedin %}<li><a class="arrow" href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a></li>{% endif %}
+    <li><a class="arrow" href="{{ base_path }}/cv/">Curriculum vitae</a></li>
   </ul>
-</div>
-{% endif %}
-
-<div class="page__footer-copyright">
-  &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}, {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.<br />
-  Site last updated {{ "now" | date: '%Y-%m-%d' }}
-</div>
+  <div class="site-foot__colophon mono">
+    <span>&copy; {{ site.time | date: '%Y' }} {{ site.name }} &middot; {{ site.author.location }}</span>
+    <span>Set in Newsreader &amp; IBM Plex Mono. Built with <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a>.</span>
+  </div>
+</footer>

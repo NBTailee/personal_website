@@ -1,24 +1,14 @@
 ---
 layout: default
 ---
-
-{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
-  {% include page__hero.html %}
-{% endif %}
-
-{% if page.url != "/" and site.breadcrumbs %}
-  {% unless paginator %}
-    {% include breadcrumbs.html %}
-  {% endunless %}
-{% endif %}
-
-<div id="main" role="main">
-  {% include sidebar.html %}
-
-  <div class="archive">
-    {% unless page.header.overlay_color or page.header.overlay_image %}
-      <h1 class="page__title">{{ page.title }}</h1>
-    {% endunless %}
+{% comment %} Inner pages (CV, Publications): big editorial header, then markdown body. {% endcomment %}
+<header class="grid page-head">
+  <p class="page-head__kicker mono caps">{{ page.kicker | default: page.title }}</p>
+  <h1 class="page-head__title">{{ page.display_title | default: page.title }}</h1>
+  {% if page.lede %}<p class="page-head__lede">{{ page.lede | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
+</header>
+<div class="grid">
+  <div class="sec__body {{ page.body_class | default: 'prose' }}">
     {{ content }}
   </div>
 </div>
