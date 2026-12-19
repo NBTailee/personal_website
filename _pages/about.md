@@ -17,7 +17,8 @@ bio: |
 
   I graduated in Computer Science from the [University of Information Technology](https://www.uit.edu.vn) (VNU-HCM) in 2.5 years, as valedictorian. My research is on NLP and LLMs: self-evolving and web agents, structural reasoning, and retrieval-augmented generation.
 
-  Fun fact: in 2020 I delivered food for Grab. In 2025 I built its ML systems.
+
+callout: "🛵 **Fun fact: in 2023 I delivered food for Grab. In 2025 I built its ML systems.**"
 
 # Newest first. Use the month when you know it.
 news:
@@ -71,5 +72,8 @@ photos:
   - { src: "chef.jpg",     caption: "I can be a Chef", alt: "Tai in a grey apron holding a wooden cutting board in a supermarket aisle" }
   - { src: "mechanic.jpg", caption: "I can be a Mechanic", alt: "Tai in a hardware store aisle wearing ear defenders, holding a power drill and a toolbox" }
   - { src: "survivor.jpg", caption: "I can be an Apocalypse Survivor", alt: "Tai and a friend in a hardware store aisle, armed with a sledgehammer and a crowbar" }
+  - { src: "christian.jpg", caption: "I can be a Christian", alt: "Tai in a red robe with a white sash, holding a microphone and a tall staff, on stage at a church youth event beside a boy in costume" }
+  - { src: "referee.jpg",   caption: "I can be a Referee", alt: "Tai in a green shirt, smiling and holding up a red card on an outdoor court at night" }
+  - { src: "lion-dancer.jpg", caption: "I can be a Lion Dancer", alt: "A lion dance troupe in red costumes with a red lion head, posing with a woman in a home decorated with religious statues" }
   - { src: "nerd.jpg",     caption: "I was a NERD", alt: "Tai in a propeller cap, pointing up, beside a laptop showing a stock photo of a nerd in the same pose" }
 ---

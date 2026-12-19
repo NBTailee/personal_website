@@ -43,7 +43,7 @@
 .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; list-style: none; padding: 0; }
 .photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
 .photos figcaption { font-size: .8rem; color: var(--text-2); margin-top: .35rem; }
-@media (min-width: 34em) { .photos { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 34em) { .photos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ---------- Skills ---------- */
 .skills { display: grid; gap: .6rem; font-size: .92rem; }

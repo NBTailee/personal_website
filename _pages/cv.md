@@ -60,7 +60,7 @@ Work experience
   * **Organization**: **My DAD HIRED me**
   * Duties included: I need to carry a 50-70 kg bag of beans. I CAN'T survive with this job LOLOL.
 
-* 2020: **Food Delivery (Shipper)**
+* 2023: **Food Delivery (Shipper)**
   * **Organization**: **Grab**
   * Duties included: SHIPPING FOOD !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
@@ -105,6 +105,12 @@ Who Am I when I was in high school ???????????
 ![Tai and a friend in a hardware store aisle, armed with a sledgehammer and a crowbar]({{ base_path }}/images/web/survivor.jpg)
 - I was a **Shipper** (this is my part-time job when I was in grade 10)
 ![Tai in a delivery helmet and face mask, giving a thumbs-up]({{ base_path }}/images/web/shipper.jpg)
+- I can be a **Christian**
+![Tai in a red robe with a white sash, holding a microphone and a tall staff, on stage at a church youth event beside a boy in costume]({{ base_path }}/images/web/christian.jpg)
+- I can be a **Referee**
+![Tai in a green shirt, smiling and holding up a red card on an outdoor court at night]({{ base_path }}/images/web/referee.jpg)
+- I can be a **Lion Dancer**
+![A lion dance troupe in red costumes with a red lion head, posing with a woman in a home decorated with religious statues]({{ base_path }}/images/web/lion-dancer.jpg)
 - I was a **NERD**
 ![Tai in a propeller cap, pointing up, beside a laptop showing a stock photo of a nerd in the same pose]({{ base_path }}/images/web/nerd.jpg)
 {: .contact-sheet}
