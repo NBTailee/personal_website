@@ -18,6 +18,31 @@
 .prose--cv > ul > li + li { margin-top: 0; }
 .prose--cv > ul > li > ul { margin-top: .4rem; color: var(--text-2); font-size: .93rem; }
 
+/* CV section headings get an accent bar so sections stand apart */
+.prose--cv h1 { display: flex; align-items: center; gap: .55rem; border-bottom: 0; }
+.prose--cv h1::before { content: ""; width: 4px; height: 1.1em; border-radius: 2px; background: var(--accent); }
+.prose--cv h2 { font-size: 1.05rem; color: var(--text-2); border-bottom: 0; margin-top: 1.75rem; }
+
+/* CV roles as cards: date, title, organization, then details */
+.prose--cv > ul.timeline > li {
+  padding: 1rem 1.15rem; border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: var(--radius); background: var(--surface);
+}
+.prose--cv > ul.timeline > li + li { margin-top: .85rem; }
+.prose--cv > ul.timeline > li:last-child { border-bottom: 1px solid var(--border); }
+.prose--cv > ul.timeline > li > p { margin: 0; }
+.prose--cv > ul.timeline > li > strong, .prose--cv > ul.timeline > li > p > strong:first-of-type { font-size: 1.08rem; }
+.cv-when {
+  display: block; width: fit-content; margin-bottom: .35rem; padding: .1rem .55rem;
+  font-size: .75rem; font-weight: 600; letter-spacing: .02em; color: var(--accent);
+  background: var(--accent-bg); border-radius: 999px;
+}
+.cv-org { display: block; margin-top: .1rem; font-size: .92rem; font-weight: 500; color: var(--accent); }
+.prose--cv > ul.timeline > li > ul { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--border); }
+.prose--cv > ul.timeline--compact > li { border-left-color: var(--text-2); padding-block: .75rem; }
+.prose--cv > ul.timeline--compact .cv-when { color: var(--text-2); background: var(--bg); }
+.prose--cv > ul.timeline--compact .cv-org { color: var(--text-2); }
+
 /* CV: photo list becomes a grid */
 .prose--cv ul.contact-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
 .prose--cv ul.contact-sheet > li { padding: 0; border: 0; font-size: .85rem; color: var(--text-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .3em; }
@@ -25,6 +50,7 @@
 @media (min-width: 34em) { .prose--cv ul.contact-sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Cards embedded in prose (CV publications) */
+.prose .cards { padding-left: 0; }
 .prose .cards li + li { margin-top: 0; }
 
 /* Paper detail page */

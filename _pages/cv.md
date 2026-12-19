@@ -14,28 +14,29 @@ redirect_from:
 
 Education
 ======
-* June 2023 to June 2026: **B.S. in Computer Science**
-  * **University of Information Technology of Ho Chi Minh city (UIT)** — Vietnam National University
+* <span class="cv-when">June 2023 – June 2026</span> **B.S. in Computer Science**
+  <span class="cv-org">University of Information Technology of Ho Chi Minh city (UIT) — Vietnam National University</span>
   * **Graduated within 2.5 years**
   * **Computer Science Valedictorian Award**
+{: .timeline}
 
 Work experience
 ======
-* Now (6 months): **AI Research Engineer**
-  * **Organization**: **Private research company in Germany**
+* <span class="cv-when">Now · 6 months</span> **AI Research Engineer**
+  <span class="cv-org">Private research company in Germany</span>
   * Research and develop reasoning-focused foundation models to enhance multi-step reasoning and problem-solving capabilities.
   * Implement and optimize model training workflows using PyTorch and high-performance Triton kernels.
   * Build scalable data pipelines for large-scale dataset processing and model training.
   * Evaluate model performance and optimize training efficiency through experimentation and benchmarking.
 
-* 6 months: **Research Intern**
-  * **Organization**: **National University of Singapore (NUS)**
+* <span class="cv-when">6 months</span> **Research Intern**
+  <span class="cv-org">National University of Singapore (NUS)</span>
   * Developed a skill attribution framework to measure LLM instruction adherence and evaluate individual skill impact, eliminating misleading credit assignment in multi-skill agent workflows.
   * Designed a precise evaluation mechanism for agent evolution, shifting reliance away from end-task output to directly measure real-time skill contribution and eliminate non-contributing skills.
   * Resolved credit assignment errors in multi-agent/multi-skill systems by auditing actual instruction execution rather than relying on final task success metrics.
 
-* July 2025 to 2026 (1 year): **Machine Learning Engineer**
-  * **Organization**: **Grab**
+* <span class="cv-when">July 2025 – 2026 · 1 year</span> **Machine Learning Engineer**
+  <span class="cv-org">Grab</span>
   * Researched, optimized, and deployed Vision Language Models (VLLMs) for large-scale OCR tasks across Malaysia, the Philippines, Indonesia, and Vietnam for the merchant onboarding process, surpassing 97% accuracy, with pipeline optimizations using quantization, QLoRA and vLLM serving.
   * Deployed a face-matching model (ArcFace) with a Python orchestrator in gRPC.
   * Used Airflow to schedule annual data embedding injection into PostgreSQL.
@@ -43,26 +44,30 @@ Work experience
   * Implemented a NODE-SELECTOR ReAct agent to identify required node types and a RAG-based NODE-SCHEMA agent to dynamically generate schemas using a vector database.
   * Integrated human-in-the-loop feedback and LLM-as-a-judge.
 
-* July 2023: **Research Assistant**
-  * **Organization**: **University of Information Technology of Ho Chi Minh city (UIT)**
-  * Duties included: Conducting 4 workshop research papers in NLP/LLM.
-  * Supervisor: Dr. Dang Van Thin  
+* <span class="cv-when">July 2023</span> **Research Assistant**
+  <span class="cv-org">University of Information Technology of Ho Chi Minh city (UIT)</span>
+  * Conducting 4 workshop research papers in NLP/LLM.
+  * Supervisor: Dr. Dang Van Thin
+{: .timeline}
 
-* 2021 to 2024: **Catering service**
-  * **Organization**: **Who ever hire me**
-  * Duties included: Setting up the table, chair, Napkin folding, decorating the cuisines, and pouring the beer. ^_^
+Before research
+------
+* <span class="cv-when">2021 – 2024</span> **Catering service**
+  <span class="cv-org">Who ever hire me</span>
+  * Setting up the table, chair, Napkin folding, decorating the cuisines, and pouring the beer. ^_^
 
-* 2023: **Marriage Banner Decorator**
-  * **Organization**: **My neighbor**
-  * Duties included: Setting up and decorating everything in a wedding. :))))))))
-  
-* 2023 (it only lasted for 2 weeks): **Loader**
-  * **Organization**: **My DAD HIRED me**
-  * Duties included: I need to carry a 50-70 kg bag of beans. I CAN'T survive with this job LOLOL.
+* <span class="cv-when">2023</span> **Marriage Banner Decorator**
+  <span class="cv-org">My neighbor</span>
+  * Setting up and decorating everything in a wedding. :))))))))
 
-* 2023: **Food Delivery (Shipper)**
-  * **Organization**: **Grab**
-  * Duties included: SHIPPING FOOD !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+* <span class="cv-when">2023 · only lasted 2 weeks</span> **Loader**
+  <span class="cv-org">My DAD HIRED me</span>
+  * I need to carry a 50-70 kg bag of beans. I CAN'T survive with this job LOLOL.
+
+* <span class="cv-when">2023</span> **Food Delivery (Shipper)**
+  <span class="cv-org">Grab</span>
+  * SHIPPING FOOD !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+{: .timeline .timeline--compact}
 
 Publications
 ======
@@ -94,6 +99,7 @@ Projects
 * **UIT Agent** — multi-flow question-answering system
   * Small-talk detection, HyDE query transformation, hybrid BM25 + semantic search, metadata filtering and reranking.
   * Pinecone, LlamaIndex, Hugging Face, Gemini, Cohere, Flask, ReactJS.
+{: .timeline}
 
 Who Am I when I was in high school ???????????
 ======
@@ -103,7 +109,7 @@ Who Am I when I was in high school ???????????
 ![Tai in a hardware store aisle wearing ear defenders, holding a power drill and a toolbox]({{ base_path }}/images/web/mechanic.jpg)
 - I can be an **Apocalypse Survivor**
 ![Tai and a friend in a hardware store aisle, armed with a sledgehammer and a crowbar]({{ base_path }}/images/web/survivor.jpg)
-- I was a **Shipper** (this is my part-time job when I was in grade 10)
+- I was a **Shipper** (this is my part-time job when I was in grade 12)
 ![Tai in a delivery helmet and face mask, giving a thumbs-up]({{ base_path }}/images/web/shipper.jpg)
 - I can be a **Christian**
 ![Tai in a red robe with a white sash, holding a microphone and a tall staff, on stage at a church youth event beside a boy in costume]({{ base_path }}/images/web/christian.jpg)
